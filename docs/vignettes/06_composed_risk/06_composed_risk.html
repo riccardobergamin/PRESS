@@ -737,9 +737,7 @@ window.Quarto = {
 <span id="cb1-48"><a href="#cb1-48" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb1-49"><a href="#cb1-49" aria-hidden="true" tabindex="-1"></a>h <span class="op">=</span> result[<span class="st">"HAZARD"</span>][<span class="st">"Hazard"</span>]</span>
 <span id="cb1-50"><a href="#cb1-50" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plot_frame(press, frame_id, title<span class="op">=</span><span class="ss">f"Next-action hazard · frame </span><span class="sc">{</span>frame_id<span class="sc">}</span><span class="ss"> · h=</span><span class="sc">{</span>h<span class="sc">:.1%}</span><span class="ss"> · </span><span class="sc">{</span>hazard_to_band(h)<span class="sc">}</span><span class="ss">"</span>, show<span class="op">=</span><span class="va">False</span>)</span>
-<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>fig.savefig(<span class="st">"figures/vignette_06_h_real_pitch.png"</span>, dpi<span class="op">=</span><span class="dv">170</span>)</span>
-<span id="cb1-52"><a href="#cb1-52" aria-hidden="true" tabindex="-1"></a>fig.savefig(<span class="st">"figures/vignette_06_h_real_pitch.svg"</span>)</span>
-<span id="cb1-53"><a href="#cb1-53" aria-hidden="true" tabindex="-1"></a>plt.close(fig)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb1-51"><a href="#cb1-51" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -847,9 +845,7 @@ window.Quarto = {
 <span id="cb2-28"><a href="#cb2-28" aria-hidden="true" tabindex="-1"></a>d <span class="op">=</span> result[<span class="st">"BALL_DRIVE_RISK"</span>][<span class="st">"Ball drive risk"</span>]</span>
 <span id="cb2-29"><a href="#cb2-29" aria-hidden="true" tabindex="-1"></a>xloss <span class="op">=</span> h <span class="op">+</span> (<span class="dv">1</span> <span class="op">-</span> q) <span class="op">*</span> (<span class="dv">1</span> <span class="op">-</span> d) <span class="op">*</span> r</span>
 <span id="cb2-30"><a href="#cb2-30" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plot_frame(press, frame_id, title<span class="op">=</span><span class="ss">f"Expected individual loss · frame </span><span class="sc">{</span>frame_id<span class="sc">}</span><span class="ss"> · xLoss=</span><span class="sc">{</span>xloss<span class="sc">:.1%}</span><span class="ss">"</span>, show<span class="op">=</span><span class="va">False</span>)</span>
-<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>fig.savefig(<span class="st">"figures/vignette_06_xloss_real_pitch.png"</span>, dpi<span class="op">=</span><span class="dv">170</span>)</span>
-<span id="cb2-32"><a href="#cb2-32" aria-hidden="true" tabindex="-1"></a>fig.savefig(<span class="st">"figures/vignette_06_xloss_real_pitch.svg"</span>)</span>
-<span id="cb2-33"><a href="#cb2-33" aria-hidden="true" tabindex="-1"></a>plt.close(fig)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb2-31"><a href="#cb2-31" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -862,9 +858,7 @@ window.Quarto = {
 <span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a></span>
 <span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a>next_frame <span class="op">=</span> <span class="dv">32947</span></span>
 <span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plot_frame(press, next_frame, title<span class="op">=</span><span class="st">"Next possession: K. Grozos · frame 32947"</span>, show<span class="op">=</span><span class="va">False</span>)</span>
-<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>fig.savefig(<span class="st">"figures/vignette_06_xloss_next_pitch.png"</span>, dpi<span class="op">=</span><span class="dv">170</span>)</span>
-<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a>fig.savefig(<span class="st">"figures/vignette_06_xloss_next_pitch.svg"</span>)</span>
-<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a>plt.close(fig)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">

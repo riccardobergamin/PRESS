@@ -592,13 +592,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>opendata <span class="op">=</span> Path(os.environ[<span class="st">"SKILLCORNER_OPENDATA"</span>])</span>
 <span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>output_dir <span class="op">=</span> Path(os.environ.get(<span class="st">"PRESS_EXAMPLE_OUTPUT"</span>, <span class="st">"outputs/user_guide"</span>))</span>
 <span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>output_dir.mkdir(parents<span class="op">=</span><span class="va">True</span>, exist_ok<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>figure_dir <span class="op">=</span> Path(<span class="st">"figures"</span>)</span>
-<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>figure_dir.mkdir(exist_ok<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>match_id <span class="op">=</span> <span class="st">"2006229"</span></span>
-<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a>individual_id <span class="op">=</span> <span class="st">"8_774"</span></span>
-<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a>match_dir <span class="op">=</span> opendata <span class="op">/</span> <span class="st">"data/matches"</span> <span class="op">/</span> match_id</span>
-<span id="cb1-17"><a href="#cb1-17" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Original SkillCorner match:"</span>, match_id)</span>
-<span id="cb1-18"><a href="#cb1-18" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Required files: match JSON, tracking JSONL and dynamic-event CSV"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>match_id <span class="op">=</span> <span class="st">"2006229"</span></span>
+<span id="cb1-13"><a href="#cb1-13" aria-hidden="true" tabindex="-1"></a>individual_id <span class="op">=</span> <span class="st">"8_774"</span></span>
+<span id="cb1-14"><a href="#cb1-14" aria-hidden="true" tabindex="-1"></a>match_dir <span class="op">=</span> opendata <span class="op">/</span> <span class="st">"data/matches"</span> <span class="op">/</span> match_id</span>
+<span id="cb1-15"><a href="#cb1-15" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Original SkillCorner match:"</span>, match_id)</span>
+<span id="cb1-16"><a href="#cb1-16" aria-hidden="true" tabindex="-1"></a><span class="bu">print</span>(<span class="st">"Required files: match JSON, tracking JSONL and dynamic-event CSV"</span>)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Original SkillCorner match: 2006229
 Required files: match JSON, tracking JSONL and dynamic-event CSV</code></pre>
@@ -681,9 +679,7 @@ Observed individual frames: 41434 to 41463
 <span id="cb9-12"><a href="#cb9-12" aria-hidden="true" tabindex="-1"></a>    press, frame_id, show<span class="op">=</span><span class="va">False</span>,</span>
 <span id="cb9-13"><a href="#cb9-13" aria-hidden="true" tabindex="-1"></a>    title<span class="op">=</span><span class="st">"Ivan Vujica · observed frame 41439 · 0.5 s after reception"</span>,</span>
 <span id="cb9-14"><a href="#cb9-14" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>fig.savefig(figure_dir <span class="op">/</span> <span class="st">"user_guide_generic_frame.png"</span>, dpi<span class="op">=</span><span class="dv">170</span>)</span>
-<span id="cb9-16"><a href="#cb9-16" aria-hidden="true" tabindex="-1"></a>fig.savefig(figure_dir <span class="op">/</span> <span class="st">"user_guide_generic_frame.svg"</span>)</span>
-<span id="cb9-17"><a href="#cb9-17" aria-hidden="true" tabindex="-1"></a>plt.close(fig)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb9-15"><a href="#cb9-15" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Selected frame: 41439
 Carrier: away_13
@@ -710,9 +706,7 @@ Elapsed individual-control time: 0.5</code></pre>
 <span id="cb11-6"><a href="#cb11-6" aria-hidden="true" tabindex="-1"></a>        title<span class="op">=</span><span class="ss">f"t=</span><span class="sc">{</span>row<span class="sc">.</span>elapsed_seconds<span class="sc">:.1f}</span><span class="ss"> s · </span><span class="sc">{</span>row<span class="sc">.</span>action<span class="sc">}</span><span class="ss"> · frame </span><span class="sc">{</span>row<span class="sc">.</span>frame_start<span class="sc">}</span><span class="ss">"</span>,</span>
 <span id="cb11-7"><a href="#cb11-7" aria-hidden="true" tabindex="-1"></a>        title_fontsize<span class="op">=</span><span class="dv">10</span>,</span>
 <span id="cb11-8"><a href="#cb11-8" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>fig.savefig(figure_dir <span class="op">/</span> <span class="st">"user_guide_canonical_frames.png"</span>, dpi<span class="op">=</span><span class="dv">170</span>)</span>
-<span id="cb11-10"><a href="#cb11-10" aria-hidden="true" tabindex="-1"></a>fig.savefig(figure_dir <span class="op">/</span> <span class="st">"user_guide_canonical_frames.svg"</span>)</span>
-<span id="cb11-11"><a href="#cb11-11" aria-hidden="true" tabindex="-1"></a>plt.close(fig)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb11-9"><a href="#cb11-9" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
@@ -740,9 +734,7 @@ Elapsed individual-control time: 0.5</code></pre>
 <span id="cb12-12"><a href="#cb12-12" aria-hidden="true" tabindex="-1"></a>    press, frame_id, field<span class="op">=</span><span class="st">"hazard"</span>, show<span class="op">=</span><span class="va">False</span>,</span>
 <span id="cb12-13"><a href="#cb12-13" aria-hidden="true" tabindex="-1"></a>    title<span class="op">=</span><span class="ss">f"Ivan Vujica · frame </span><span class="sc">{</span>frame_id<span class="sc">}</span><span class="ss"> · h=</span><span class="sc">{</span>h<span class="sc">:.1%}</span><span class="ss"> · xLoss=</span><span class="sc">{</span>xloss<span class="sc">:.1%}</span><span class="ss">"</span>,</span>
 <span id="cb12-14"><a href="#cb12-14" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>fig.savefig(figure_dir <span class="op">/</span> <span class="st">"user_guide_generic_risk.png"</span>, dpi<span class="op">=</span><span class="dv">170</span>)</span>
-<span id="cb12-16"><a href="#cb12-16" aria-hidden="true" tabindex="-1"></a>fig.savefig(figure_dir <span class="op">/</span> <span class="st">"user_guide_generic_risk.svg"</span>)</span>
-<span id="cb12-17"><a href="#cb12-17" aria-hidden="true" tabindex="-1"></a>plt.close(fig)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb12-15"><a href="#cb12-15" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Frame 41439: h=34.47%, xLoss=54.97%, band=High
 Elapsed time used: 0.5</code></pre>
@@ -861,17 +853,13 @@ Stored carry-loss probability: 0.1514981451397548</code></pre>
 <span id="cb18-7"><a href="#cb18-7" aria-hidden="true" tabindex="-1"></a>               <span class="ss">f"h=</span><span class="sc">{</span>row<span class="sc">.</span>Hazard<span class="sc">:.1%}</span><span class="ss"> · xLoss=</span><span class="sc">{</span>row<span class="sc">.</span>xLoss<span class="sc">:.1%}</span><span class="ss">"</span>),</span>
 <span id="cb18-8"><a href="#cb18-8" aria-hidden="true" tabindex="-1"></a>        title_fontsize<span class="op">=</span><span class="dv">10</span>,</span>
 <span id="cb18-9"><a href="#cb18-9" aria-hidden="true" tabindex="-1"></a>    )</span>
-<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>fig.savefig(figure_dir <span class="op">/</span> <span class="st">"user_guide_checkpoint_scores.png"</span>, dpi<span class="op">=</span><span class="dv">170</span>)</span>
-<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a>fig.savefig(figure_dir <span class="op">/</span> <span class="st">"user_guide_checkpoint_scores.svg"</span>)</span>
-<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>plt.close(fig)</span>
-<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plot_frame(</span>
-<span id="cb18-15"><a href="#cb18-15" aria-hidden="true" tabindex="-1"></a>    press, <span class="bu">int</span>(individual.frame_receipt.item()), show<span class="op">=</span><span class="va">False</span>,</span>
-<span id="cb18-16"><a href="#cb18-16" aria-hidden="true" tabindex="-1"></a>    title<span class="op">=</span><span class="st">"Luke Brattan · matched reception · frame 41476"</span>,</span>
-<span id="cb18-17"><a href="#cb18-17" aria-hidden="true" tabindex="-1"></a>)</span>
-<span id="cb18-18"><a href="#cb18-18" aria-hidden="true" tabindex="-1"></a>fig.savefig(figure_dir <span class="op">/</span> <span class="st">"user_guide_completed_pass.png"</span>, dpi<span class="op">=</span><span class="dv">170</span>)</span>
-<span id="cb18-19"><a href="#cb18-19" aria-hidden="true" tabindex="-1"></a>fig.savefig(figure_dir <span class="op">/</span> <span class="st">"user_guide_completed_pass.svg"</span>)</span>
-<span id="cb18-20"><a href="#cb18-20" aria-hidden="true" tabindex="-1"></a>plt.close(fig)</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb18-10"><a href="#cb18-10" aria-hidden="true" tabindex="-1"></a>plt.show()</span>
+<span id="cb18-11"><a href="#cb18-11" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb18-12"><a href="#cb18-12" aria-hidden="true" tabindex="-1"></a>fig, ax <span class="op">=</span> plot_frame(</span>
+<span id="cb18-13"><a href="#cb18-13" aria-hidden="true" tabindex="-1"></a>    press, <span class="bu">int</span>(individual.frame_receipt.item()), show<span class="op">=</span><span class="va">False</span>,</span>
+<span id="cb18-14"><a href="#cb18-14" aria-hidden="true" tabindex="-1"></a>    title<span class="op">=</span><span class="st">"Luke Brattan · matched reception · frame 41476"</span>,</span>
+<span id="cb18-15"><a href="#cb18-15" aria-hidden="true" tabindex="-1"></a>)</span>
+<span id="cb18-16"><a href="#cb18-16" aria-hidden="true" tabindex="-1"></a>plt.show()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
 </div>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
